@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Charge Sheet System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/police-logo.png">
+    <!-- Marathi font support -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <!-- DOCX library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.1.0/docx.min.js"></script>
+    <!-- FileSaver for downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <!-- Mammoth.js for DOCX text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.0/mammoth.browser.min.js"></script>
+    <!-- Add this to your HTML head section -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Language Toggle -->
+        <div class="language-controls">
+            <button id="langEnglish" class="lang-btn active">English</button>
+            <button id="langMarathi" class="lang-btn">मराठी</button>
+        </div>
+
+        <header>
+            <img src="assets/police-logo.png" alt="Police Logo" class="logo">
+            <h1 id="appTitle">Voice-Activated Charge Sheet System</h1>
+        </header>
+
+        <!-- Main controls section -->
+        <div class="controls">
+            <!-- DOCX File Operations -->
+            <div class="file-controls">
+                <div class="file-upload">
+                    <label for="docxUpload" class="btn" id="uploadLabel">Upload DOCX Template</label>
+                    <input type="file" id="docxUpload" accept=".docx" style="display: none;">
+                </div>
+                <button id="exportBtn" class="btn primary" disabled>Export as DOCX</button>
+            </div>
+
+            <!-- Voice Controls -->
+            <div class="voice-controls">
+                <button id="startBtn" class="btn">Start Dictation</button>
+                <button id="stopBtn" class="btn" disabled>Stop</button>
+                <button id="clearBtn" class="btn">Clear</button>
+                <div class="status" id="status">Status: Ready</div>
+            </div>
+        </div>
+
+        <!-- Document Display Area -->
+        <div class="document-container">
+            <div id="docxContent" contenteditable="true" class="docx-editable">
+                <p id="placeholderText">Upload a DOCX template or start with voice dictation...</p>
+            </div>
+        </div>
+
+        <!-- Charge Sheet Form -->
+        <div class="charge-sheet-form">
+            <h2 id="formTitle">Charge Sheet Details</h2>
+            <form id="chargeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="caseNumber" id="caseNumberLabel">Case Number:</label>
+                        <input type="text" id="caseNumber" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="suspectName" id="suspectNameLabel">Suspect Name:</label>
+                        <input type="text" id="suspectName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="complainant" id="complainantLabel">Complainant/Informant:</label>
+                        <input type="text" id="complainant" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ipcSection" id="ipcSectionLabel">IPC Section:</label>
+                        <input type="text" id="ipcSection" list="ipcSuggestions">
+                        <datalist id="ipcSuggestions"></datalist>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<>script>
+    // Load IPC sections from JSON file
+    fetch('ipc_sections.json')
+        .then(response => response.json())
+        .then(data => {
+            const ipcSuggestions = document.getElementById('ipcSuggestions');
+            data.sections.forEach(section => {
+                const option = document.createElement('option');
+                option.value = section;
+                ipcSuggestions.appendChild(option);
+            });
+        })
+        .catch(error => console.error('Error loading IPC sections:', error));
+</script>
+</body> 
+
+
+</html>
